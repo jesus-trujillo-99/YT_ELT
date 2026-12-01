@@ -2,6 +2,7 @@ import requests
 import json
 import os
 from dotenv import load_dotenv
+from datetime import date
 
 load_dotenv(dotenv_path="./.env")
 
@@ -117,7 +118,28 @@ def extract_video_data(video_ids):
 
 
 
+"""
+This part of the code saves extracted data on a json file format
+utf-8 ===> supports special characters and emojies
+json.dump ===> converts python objects in to a json file
+extracted_data => data that was extracted
+json_outfile => the file where the json data will be written
+indent => to make it more readible
+ensure_ascii => when False, words with accent remains the same, so no transformation in to english format is needed (José to Jos12as1)
+"""
+
+
+
+def save_to_json(extracted_data):
+    file_path = f"./data/YT_data_{date.today()}.json"
+
+    with open(file_path, "w", encoding="utf-8") as json_outfile:
+        json.dump(extracted_data, json_outfile, indent=4, ensure_ascii=False)
+
+
+
 
 playlistId = get_playlist_id()
 video_ids = get_video_ids(playlistId)
-print(extract_video_data(video_ids))
+video_data = extract_video_data(video_ids)
+save_to_json(video_data)
